@@ -1,0 +1,68 @@
+# ── Polymarket 5-Minute Crypto Research Collector ──
+
+# Target symbols for research
+symbols:
+  - BTC
+  - ETH
+  - SOL
+  - XRP
+  - DOGE
+  - BNB
+  - HYPE
+
+# Binance symbol mapping (spot + usdm futures fallback)
+binance:
+  spot_base_url: https://api.binance.com
+  futures_base_url: https://fapi.binance.com
+  ws_spot_url: wss://stream.binance.com:9443
+  ws_futures_url: wss://fstream.binance.com:9443
+  symbols:
+    BTC: BTCUSDT
+    ETH: ETHUSDT
+    SOL: SOLUSDT
+    XRP: XRPUSDT
+    DOGE: DOGEUSDT
+    BNB: BNBUSDT
+  futures_symbols:
+    HYPE: HYPEUSDT
+
+# Polymarket API endpoints
+polymarket:
+  clob_base_url: https://clob.polymarket.com
+  gamma_base_url: https://gamma-api.polymarket.com
+  gamma_five_minute_tag_id: 102892
+  gamma_discovery_limit: 100
+  gamma_discovery_pages: 10
+  request_timeout_seconds: 5
+
+# Snapshot engine
+snapshot:
+  interval_seconds: 1.0
+  market_rediscovery_seconds: 60
+
+# Volatility
+volatility:
+  windows:
+    - 30
+    - 60
+    - 300
+  min_observations: 3
+
+# Jump detection
+jump:
+  threshold_pct: 0.05        # 0.05% price change in 1 second = jump
+
+# CSV output
+csv:
+  buffer_size: 100            # flush every N records
+  buffer_seconds: 10          # flush every N seconds
+  daily_rotation: true
+
+# Database
+database:
+  path: data/markets.db
+
+# Runner
+runner:
+  error_backoff_seconds: 5
+  max_consecutive_errors: 10

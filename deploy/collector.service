@@ -1,0 +1,32 @@
+[Unit]
+Description=Polymarket 5-Minute Crypto Research Collector + Web Dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=niceqi
+WorkingDirectory=/home/niceqi/crypto_research_collector
+# Run web dashboard (includes data collection)
+ExecStart=/home/niceqi/crypto_research_collector/.venv/bin/python web_server.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=crypto-collector
+
+# Web dashboard port
+Environment=WEB_PORT=9149
+
+# Security hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/niceqi/crypto_research_collector/data
+PrivateTmp=yes
+
+# Resource limits
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
